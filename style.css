@@ -1,0 +1,199 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Orbitron', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1e1f3a, #05050d);
+    color: #fff;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+canvas {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    width: min(960px, 90vw);
+    height: min(600px, 65vh);
+    max-width: 960px;
+    max-height: 600px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.overlay.menu {
+    background: rgba(4, 6, 20, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.panel {
+    background: rgba(10, 13, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 28px 36px;
+    border-radius: 18px;
+    text-align: center;
+    min-width: 280px;
+    box-shadow: 0 10px 60px rgba(0, 0, 0, 0.65);
+}
+
+button {
+    background: linear-gradient(135deg, #3f9fff, #6051ff);
+    border: none;
+    color: #fff;
+    padding: 12px 28px;
+    margin: 10px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 6px 18px rgba(63, 159, 255, 0.35);
+}
+
+button.secondary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+#hud {
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hud-left, .hud-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hud-line {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 14px;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+.hud-line span:first-child {
+    font-weight: bold;
+    color: #93c4ff;
+}
+
+.hud-line.coins span:last-child {
+    color: #f6d35c;
+}
+
+.hp-bar {
+    position: relative;
+    width: 220px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+#hpFill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #33ff77, #3dc3ff);
+    transition: width 0.2s ease;
+}
+
+#howTo ul {
+    text-align: left;
+    padding-left: 16px;
+    line-height: 1.6;
+}
+
+.garage-coins {
+    margin-bottom: 16px;
+    font-weight: bold;
+    color: #f6d35c;
+}
+
+.ships-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 640px;
+    margin-bottom: 12px;
+}
+
+.ship-card {
+    background: rgba(16, 22, 56, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 14px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.ship-card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.ship-stats {
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    color: #cddaff;
+}
+
+.ship-card button {
+    width: 100%;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    canvas {
+        width: 90vw;
+        height: 60vh;
+    }
+
+    .panel {
+        margin: 0 18px;
+    }
+}

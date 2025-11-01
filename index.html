@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Assault - Canvas Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+        <div id="hud" class="overlay hidden">
+            <div class="hud-left">
+                <div class="hp-bar">
+                    <div id="hpFill"></div>
+                </div>
+                <div class="hud-line"><span>Ship:</span> <span id="hudShip"></span></div>
+                <div class="hud-line"><span>Level:</span> <span id="hudLevel"></span></div>
+            </div>
+            <div class="hud-right">
+                <div class="hud-line coins"><span>Coins:</span> <span id="hudCoins"></span></div>
+            </div>
+        </div>
+
+        <div id="mainMenu" class="overlay menu">
+            <div class="panel">
+                <h1>Galaxy Assault</h1>
+                <button id="btnStart">Start Game</button>
+                <button id="btnGarage">Garage</button>
+                <button id="btnHowTo">How to Play</button>
+            </div>
+        </div>
+
+        <div id="howTo" class="overlay menu hidden">
+            <div class="panel">
+                <h2>How to Play</h2>
+                <ul>
+                    <li>Move with <strong>WASD</strong> or hold <strong>W</strong> and aim with the mouse.</li>
+                    <li>Hold <strong>W</strong> to activate boost and camera follow toward the mouse.</li>
+                    <li>Shoot with <strong>Left Click</strong>.</li>
+                    <li>Defeat waves of enemies and bosses every 10 levels.</li>
+                    <li>Earn coins, buy new ships in the Garage, and conquer 100 levels!</li>
+                </ul>
+                <button class="secondary" id="btnHowToBack">Back</button>
+            </div>
+        </div>
+
+        <div id="garage" class="overlay menu hidden">
+            <div class="panel">
+                <h2>Garage</h2>
+                <div id="garageCoins" class="garage-coins"></div>
+                <div id="shipsList" class="ships-list"></div>
+                <button class="secondary" id="btnGarageBack">Back</button>
+            </div>
+        </div>
+
+        <div id="pauseMenu" class="overlay menu hidden">
+            <div class="panel">
+                <h2>Game Paused</h2>
+                <button id="btnResume">Resume</button>
+                <button class="secondary" id="btnQuit">Quit to Menu</button>
+            </div>
+        </div>
+
+        <div id="levelComplete" class="overlay menu hidden">
+            <div class="panel">
+                <h2>Level Complete!</h2>
+                <p id="levelSummary"></p>
+                <button id="btnNextLevel">Continue</button>
+            </div>
+        </div>
+
+        <div id="gameOver" class="overlay menu hidden">
+            <div class="panel">
+                <h2>Game Over</h2>
+                <p id="gameOverSummary"></p>
+                <button id="btnRestart">Restart</button>
+                <button class="secondary" id="btnGameOverMenu">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioShoot" src="sounds/shoot.mp3" preload="auto"></audio>
+    <audio id="audioExplosion" src="sounds/explosion.mp3" preload="auto"></audio>
+    <audio id="audioCoin" src="sounds/coin.mp3" preload="auto"></audio>
+    <audio id="audioMusic" src="sounds/music.mp3" preload="auto" loop></audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
